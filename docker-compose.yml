@@ -1,0 +1,13 @@
+services:
+  router-health:
+    build: .
+    container_name: router-health
+    ports:
+      - "8090:8090"
+    volumes:
+      - health-data:/data
+    restart: unless-stopped
+    mem_limit: 512m
+
+volumes:
+  health-data:
